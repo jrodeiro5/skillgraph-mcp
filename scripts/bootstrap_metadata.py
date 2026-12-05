@@ -94,13 +94,13 @@ def refine_description(client, name, kind, schema_or_desc):
     """
     try:
         response = client.chat.completions.create(
-            model="mimo-v2.6-flash",
+            model=os.environ.get("LLM_MODEL", "gemini-3.1-flash-lite"),
             messages=[{"role": "user", "content": prompt}],
             temperature=0.2
         )
         return response.choices[0].message.content.strip()
     except Exception as e:
-        print(f"Error calling Xiaomi MiMo API for {name}: {e}", file=sys.stderr)
+        print(f"Error calling the LLM for {name}: {e}", file=sys.stderr)
         return None
 
 def main():
@@ -118,18 +118,15 @@ def main():
         sys.exit(1)
         
     # Get API key
-    api_key = os.environ.get("XIAOMI_SUB_API_KEY")
+    # Any OpenAI-compatible endpoint (ADR-0004); defaults to a local LiteLLM proxy.
+    api_key = os.environ.get("LLM_API_KEY") or os.environ.get("LITELLM_API_KEY")
     if not api_key:
-        try:
-            print("Retrieving Xiaomi API key from pass manager...", file=sys.stderr)
-            api_key = subprocess.check_output(["pass", "show", "xiaomi_sub"], text=True).strip()
-        except Exception as e:
-            print(f"Error: XIAOMI_SUB_API_KEY is not set and could not retrieve from pass: {e}", file=sys.stderr)
-            sys.exit(1)
+        print("Error: set LLM_API_KEY (or LITELLM_API_KEY).", file=sys.stderr)
+        sys.exit(1)
 
     client = OpenAI(
         api_key=api_key,
-        base_url="https://token-plan-ams.xiaomimimo.com/v1"
+        base_url=os.environ.get("LLM_BASE_URL", "http://localhost:4000")
     )
     
     descriptions = {}

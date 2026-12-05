@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0](https://github.com/jrodeiro5/skillgraph-mcp/compare/v1.1.0...v1.2.0) (2026-12-05)
+
+
+### Features
+
+* **scripts:** configurable LLM endpoint for metadata bootstrap, off Xiaomi MiMo (ADR-0004) ([84da19e](https://github.com/jrodeiro5/skillgraph-mcp/commit/84da19ea00b931e8994b450acf0fec72cb5961d7))
+
+
+### Bug Fixes
+
+* **openwiki:** stop excluding openwiki/ from its own generator ([1ba8e54](https://github.com/jrodeiro5/skillgraph-mcp/commit/1ba8e54c2e322c2e803fc5420e3eba0244ffcbf1))
+
 ## [1.1.0](https://github.com/jrodeiro5/skillgraph-mcp/compare/v1.0.0...v1.1.0) (2026-07-12)
 
 

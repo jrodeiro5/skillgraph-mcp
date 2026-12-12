@@ -75,11 +75,11 @@ func newFindTools(mgr *mcpserver.Manager, idx *embed.Index) func(context.Context
 		}
 
 		var sb strings.Builder
-		sb.WriteString(fmt.Sprintf("Top %d tools for %q:\n\n", len(results), input.Query))
+		fmt.Fprintf(&sb, "Top %d tools for %q:\n\n", len(results), input.Query)
 		for i, r := range results {
-			sb.WriteString(fmt.Sprintf("%d. %s (skill: %s, score: %.3f)\n", i+1, r.ToolName, r.Server, r.Score))
+			fmt.Fprintf(&sb, "%d. %s (skill: %s, score: %.3f)\n", i+1, r.ToolName, r.Server, r.Score)
 			if r.Description != "" {
-				sb.WriteString(fmt.Sprintf("   %s\n", r.Description))
+				fmt.Fprintf(&sb, "   %s\n", r.Description)
 			}
 		}
 		sb.WriteString("\nTo call a tool: execute_code with the tool name as a Python function.")

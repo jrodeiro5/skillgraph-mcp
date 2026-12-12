@@ -20,9 +20,9 @@ import (
 type Provider int
 
 const (
-	ProviderNone     Provider = iota
-	ProviderOllama            // LLM_BASE_URL pointing at Ollama, or OLLAMA_HOST
-	ProviderOpenAI            // OPENAI_API_KEY
+	ProviderNone   Provider = iota
+	ProviderOllama          // LLM_BASE_URL pointing at Ollama, or OLLAMA_HOST
+	ProviderOpenAI          // OPENAI_API_KEY
 )
 
 // Config holds embedding configuration, resolved from env vars.
@@ -40,7 +40,10 @@ type Config struct {
 func ResolveConfig() Config {
 	dim := 0
 	if v := os.Getenv("EMBED_DIMENSIONS"); v != "" {
-		fmt.Sscanf(v, "%d", &dim)
+		var parsed int
+		if _, err := fmt.Sscanf(v, "%d", &parsed); err == nil {
+			dim = parsed
+		}
 	}
 
 	if base := os.Getenv("LLM_BASE_URL"); base != "" {
@@ -198,15 +201,15 @@ func embedOpenAI(ctx context.Context, cfg Config, text string) ([]float32, error
 // ToolEntry is a single indexed tool.
 type ToolEntry struct {
 	Server      string
-	ToolName    string    // resolved name (e.g. "gitnexus_impact")
+	ToolName    string // resolved name (e.g. "gitnexus_impact")
 	Description string
 	Vector      []float32
 }
 
 // Index is a thread-safe in-memory embedding index over tool descriptions.
 type Index struct {
-	mu      sync.RWMutex
-	entries []ToolEntry
+	mu       sync.RWMutex
+	entries  []ToolEntry
 	embedder *Embedder
 }
 

@@ -5,6 +5,9 @@
 [![Go Report Card](https://goreportcard.com/badge/github.com/jrodeiro5/skillgraph-mcp)](https://goreportcard.com/report/github.com/jrodeiro5/skillgraph-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> [!WARNING]
+> **Development has stopped.** This repository is archived: no new features, fixes or security updates. The code and past releases stay available under the MIT license. For the original project, see [kurtisvg/skillful-mcp](https://github.com/kurtisvg/skillful-mcp).
+
 Too many MCP tools slowing your agent down? Might be a Skill Issue.
 
 > **Fork notice.** skillgraph-mcp builds on top of [kurtisvg/skillful-mcp](https://github.com/kurtisvg/skillful-mcp) by Kurtis Van Gent (MIT). This fork adds: a semantic skill graph + `plan_workflow` tool, a self-evolving description loop (SkillOpt), parallel downstream connection on startup, graceful degradation when individual downstreams fail, CLI subcommands (`doctor`, `validate`, `list-skills`), and Mistral as the recommended LLM provider.
